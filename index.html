@@ -1,0 +1,241 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relais · Mes alternances</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#152f2a;--sub:#61736d;--line:#dce4df;--pine:#103d33;--brand:#126449;--lime:#d4f792;--bg:#f6f7f3}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.48 'Segoe UI',system-ui,sans-serif}
+button,a,input,select,textarea{font:inherit;color:inherit}button,a{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;text-decoration:none;background:white;border:1px solid var(--line);border-radius:11px;padding:11px 16px;font-weight:600;font-size:14px;transition:background .15s,color .15s}
+button:hover,a:hover{background:#edf4ee}button:disabled{opacity:.6;cursor:progress}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6ab595;outline-offset:1px}
+svg{display:block;flex-shrink:0}p,h1,h2,h3{margin:0}small,.muted,label{font-size:13px;color:var(--sub)}
+.row,.top,.brand,.inline{display:flex;align-items:center;gap:10px}.row,.top{flex-wrap:wrap}.grow{flex:1;min-width:0}.primary{background:var(--pine);color:white;border-color:var(--pine)}.primary:hover{background:#18644d}.link,.bare{background:none;border:none;padding:7px}.link{color:var(--brand);font-size:13px}.bare{border-radius:8px}
+nav{position:fixed;inset:0 auto 0 0;width:235px;display:flex;flex-direction:column;background:#113d33;color:white;padding:32px 18px 22px;overflow:auto;z-index:2}
+.brand{font-size:30px;font-weight:650;letter-spacing:-1.6px;padding:0 12px 32px}.brand svg{color:var(--lime)}.caption{color:#aac6bb;font-size:10px;letter-spacing:1.75px;font-weight:700;margin:14px 14px 12px;text-transform:uppercase}
+nav button{background:transparent;border:0;color:#dceae4;width:100%;justify-content:flex-start;gap:12px;padding:13px 14px;margin:2px 0;font-weight:500;white-space:nowrap}nav button:hover{background:#255246}nav .current,nav .current:hover{background:var(--lime);color:#133c2d;font-weight:650}nav button span{margin-left:auto;background:#ffffff14;font-size:12px;padding:1px 7px;border-radius:6px}nav .current span{background:#16331c17}
+nav hr{border:0;border-top:1px solid #ffffff24;width:calc(100% - 24px);margin:20px auto 10px}
+.watch{margin-top:auto;padding-top:32px}.watch button{display:block;white-space:normal;text-align:left;background:#ffffff0b;border:1px solid #ffffff1c;padding:16px}.watch button:hover{background:#ffffff18}.watch small{display:block;color:#b9d1c6;font-size:12px;margin-top:8px;line-height:1.7}.dot{background:#b4ed85;width:8px;height:8px;border-radius:100%;box-shadow:0 0 0 4px #bae9901c;display:inline-block;margin-right:8px}
+main{margin-left:235px;padding:36px clamp(23px,3vw,54px);max-width:1700px}.top{margin:0 0 26px}.eyebrow{display:flex;align-items:center;gap:7px;color:var(--brand);font-size:13px;font-weight:600;margin-bottom:6px}
+h1{font:normal clamp(35px,3.2vw,52px)/1.14 Georgia,serif;letter-spacing:-1.6px}h2{font-size:23px;line-height:1.25;letter-spacing:-.55px}h3{font-size:16px}
+#filters{background:white;border:1px solid var(--line);border-radius:15px;padding:9px;box-shadow:0 2px 3px #18312a03}.search{display:grid;grid-template-columns:1.45fr 1fr 1fr auto;align-items:center}.search label{display:flex;align-items:center;padding:0 14px;gap:10px;min-width:0;margin:0}.search label+label{border-left:1px solid var(--line)}.search input,.search select{margin:0;padding:9px 0;border:none;color:var(--ink);font-size:14px;min-width:0;font-weight:450}.search input::placeholder{color:#6b7873}
+input,select,textarea{display:block;width:100%;background:#fff;margin-top:6px;border:1px solid #d5dfd9;padding:11px;border-radius:8px;font-size:14px;font-weight:400;color:var(--ink)}textarea{resize:vertical}label{display:block;font-weight:600;margin:14px 0}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}#more{padding:10px 15px;border-top:1px solid var(--line);margin-top:8px}#more summary{display:none}#more:not([open]){display:none}#filterToggle{background:var(--bg);padding:10px 15px}#filterToggle.active{background:#dff0df;color:#165636}
+.toolbar{margin:20px 0 14px;min-height:26px}.toolbar b{font-size:15px}.toolbar .link{padding:0 6px}
+.columns{display:grid;grid-template-columns:minmax(330px, .92fr) minmax(375px,1.08fr);align-items:start;gap:22px}
+#list{display:grid;gap:11px;min-width:0}.item{position:relative;background:white;border-radius:15px;border:1px solid var(--line);padding:18px;transition:border-color .15s}.item:hover{border-color:#85b4a1}.item.selected{background:#eff8ed;border:1px solid #237653;box-shadow:inset 0 0 0 .4px #237653}.pick{padding:0;width:100%;display:flex;align-items:flex-start;justify-content:flex-start;background:none;border:none;text-align:left;gap:14px}.pick:hover{background:none}.pick:after{content:'';position:absolute;inset:0;border-radius:15px}.bookmark{position:absolute;right:11px;top:11px;color:#75867f;z-index:1}.saved{color:#146746}.saved svg{fill:#146746}
+.avatar{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;font-weight:700;font-size:17px;letter-spacing:-.7px}.c0{background:#fbe2cd;color:#a84819}.c1{background:#dceafa;color:#2559a2}.c2{background:#e8e1fa;color:#6045a2}.c3{background:#f8dee5;color:#a33d58}.c4{background:#d8f1e7;color:#146149}.c5{background:#fff1b8;color:#825c09}
+.company{display:block;color:#536861;font-size:13px;font-weight:500;margin:0 26px 4px 0}.title{font-size:16px;line-height:1.36;letter-spacing:-.24px;font-weight:650;margin-right:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.location{display:flex;align-items:center;gap:4px;color:var(--sub);margin-top:7px;font-size:13px;font-weight:400}.foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:15px 0 0 58px;font-size:12px;color:var(--sub)}.pill{padding:4px 9px;border-radius:7px;font-size:12px;font-weight:600;background:#eff2ee;color:#52645d}.mint{color:#206448;background:#ddf0e2}.selected .mint{background:#d9eed8}
+#detail{position:sticky;top:18px;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}.scene{width:100%;height:118px;background:#d9eddb}.inside{padding:0 clamp(20px,2.2vw,36px) 25px;overflow-wrap:anywhere}.inside .avatar{width:67px;height:67px;border:4px solid white;margin-top:-30px;position:relative;font-size:24px;border-radius:18px}.inside .row:first-child{margin-bottom:14px}.inside h2{font-size:clamp(21px,1.72vw,28px);font-weight:650;margin:10px 0 14px}.inside .muted{margin:11px 0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;margin:23px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:21px 0}.facts small{display:block;margin-bottom:4px}.facts b{font-weight:600;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.actions>*{flex:1 1 auto}.bottom{display:flex;justify-content:space-between;margin-top:12px}.bottom button{font-size:13px;color:var(--sub)}
+.empty{border:1px dashed #cbd6cf;text-align:center;padding:40px 20px;border-radius:14px}.empty p{color:var(--sub);margin:8px 0 14px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+dialog{background:white;color:var(--ink);padding:27px;border:0;border-radius:18px;width:min(560px,94vw);max-height:90dvh}dialog::backdrop{background:#0b241e70;backdrop-filter:blur(3px)}dialog .row:first-child{margin-bottom:15px}dialog p{margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:12px;padding:17px;font:inherit;font-size:14px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}.err{color:#a83125}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--pine);color:white;padding:15px 22px;border-radius:12px;z-index:10}.mobile{display:none}
+@media(min-width:1450px){main{margin-inline:235px auto;padding-inline:4vw}.item{padding:21px}.scene{height:150px}}
+@media(max-width:1110px){nav{width:198px;padding:24px 10px}nav button{padding:12px 9px;gap:7px}main{margin-left:198px;padding:25px 19px}.columns{gap:14px;grid-template-columns:minmax(310px,1fr) minmax(350px,1.1fr)}.item{padding:14px}.foot{margin-left:0}.top .grow{flex-basis:100%}.search label{padding:0 9px}}
+@media(max-width:935px){nav{position:static;width:auto;display:flex;flex-direction:row;align-items:center;gap:12px;overflow:auto;padding:12px 16px}.brand{font-size:23px;padding:0 10px 0 0}nav hr,.caption,.watch small{display:none}nav button{width:auto}.watch{margin:0;padding:0}.watch button{white-space:nowrap;padding:11px}#tabs{display:flex;gap:5px}main{margin:0}.top .grow{flex-basis:auto}.top{margin-bottom:17px}.toolbar{margin-top:12px}}
+@media(max-width:740px){main{padding:20px 14px}.columns{display:block}.top .grow{flex-basis:100%}.search,.fields{grid-template-columns:1fr 1fr;gap:8px}.search label+label{border:none}.search label:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.search label:nth-child(3){grid-row:3;grid-column:1/-1}.top button{flex:1;font-size:13px;padding:10px}.toolbar small{display:none}.mobile{display:inline-flex}#detail{display:none}body.expanded #detail{display:block;position:fixed;inset:0;z-index:5;overflow:auto;border-radius:0}body.expanded{overflow:hidden}.closeDetail{position:absolute;top:12px;left:12px}.item.selected{background:white;border:1px solid var(--line);box-shadow:none}.foot{margin-left:58px}.inside{padding-bottom:44px}.facts{gap:12px}.actions{flex-direction:column}.toolbar{flex-wrap:wrap}#more{padding-inline:6px}}
+</style></head>
+<body><nav><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none"><path d="M3 19 18 4h14L16 20H3ZM4 32l10-10h13L17 32Z" fill="currentColor"/><circle cx="29" cy="27" r="5" fill="#fcffef"/></svg>Relais</div>
+<div class="caption">Candidatures</div><div id="tabs"></div><hr><div class="caption">Préférences</div>
+<button id="profil" onclick="profile()"></button><button id="autoBtn" onclick="automation()"></button>
+<div class="watch"><button onclick="watchInfo()"><i class="dot"></i><b id="watchLabel">Veille automatique</b><small id="upcoming"></small></button></div></nav>
+<main><div class="top"><div class="grow"><p class="eyebrow" id="area"></p><h1 id="page">Mes alternances</h1></div><button id="addBtn" onclick="addJob()">Ajouter une offre</button><button class="primary" id="scan" onclick="run('scan')">Actualiser</button></div>
+<form id="filters" onsubmit="return false"><div class="search">
+<label id="queryIcon"><input name="keyword" aria-label="Poste ou entreprise" type="search" placeholder="Poste ou entreprise"></label>
+<label id="locIcon"><input name="place" aria-label="Lieu" type="search" placeholder="Ville, région…"></label>
+<label id="srcIcon"><select name="provider" aria-label="Source"><option value="">Toutes les sources</option><option>HelloWork</option><option>Jobijoba</option><option>France Travail</option><option>PASS</option><option>SmartRecruiters</option><option>Ajout manuel</option></select></label>
+<button id="filterToggle" type="button" aria-controls="more" onclick="showFilters()"></button></div>
+<details id="more"><summary>Plus de filtres</summary>
+<div class="fields">
+<label>Niveau mentionné<select name="level"><option value="">Tous niveaux</option><option value="1">Bac +1</option><option value="2">Bac +2</option><option value="3">Bac +3</option><option value="4">Bac +4</option><option value="5">Bac +5</option><option value="?">Non renseigné</option></select></label>
+<label>Début du contrat<select name="start"><option value="">Toutes les dates</option><option value="?">Non renseigné</option></select></label>
+<label>Candidature<select name="via"><option value="">Tous les modes</option><option value="mail">Par e-mail</option><option value="web">Site externe</option></select></label>
+<label>Ajoutée depuis<select name="days"><option value="">Sans limite</option><option value="1">24 heures</option><option value="7">7 jours</option><option value="30">30 jours</option></select></label>
+<label>Exclure ces mots<input type="search" name="exclude" placeholder="Ex. école, commerce"></label>
+<label>Tri<select name="order"><option value="">Derniers ajouts</option><option value="org">Employeur A–Z</option><option value="city">Lieu A–Z</option></select></label>
+</div><small>Les niveaux et les dates sont extraits des annonces quand ils sont disponibles. Sépare les mots ou les lieux par des virgules. Les filtres modifient uniquement cet affichage.</small></details>
+</form>
+<div class="row toolbar"><b id="results"></b><button type="button" class="link" id="clear" onclick="clearFilters()">Réinitialiser</button><small class="grow"></small><small id="updated"></small></div>
+<div class="columns"><section id="list"></section><section id="detail"></section></div></main>
+<dialog id="modal"><div class="row"><h2 class="grow" id="heading"></h2><button onclick="$('modal').close()" aria-label="Fermer">×</button></div><div id="content"></div><p class="err" role="alert" id="error"></p></dialog><div hidden id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let state,tab=0,timer
+async function api(action,data={}){
+ let r=await fetch('/',{method:'POST',headers:{'X-Local':'__TOKEN__','Content-Type':'application/json'},body:JSON.stringify({...data,action})})
+ if(r.status===403)throw Error('Serveur redémarré. Recharge cette page.')
+ let v=await r.json();if(v.error)throw Error(v.error);return v
+}
+function toast(s){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=s;timer=setTimeout(()=>$('toast').hidden=true,5500)}
+async function refresh(){try{let data=await api('state');if(JSON.stringify(data)!==JSON.stringify(state)){state=data;render()}}catch(e){toast(e.message)}}
+async function run(a,d={},msg=''){try{await api(a,d);$('modal').close();if(msg)toast(msg);await refresh()}catch(e){if($('modal').open)$('error').textContent=e.message;else toast(e.message)}}
+
+const filterBox=$('filters')
+let filters={}
+try{filters=JSON.parse(localStorage.getItem('relais-filters-v1')||'{}')||{}}catch{}
+for(const item of filterBox.elements)if(item.name&&filters[item.name])item.value=filters[item.name]
+const extra=['level','start','via','days','exclude','order']
+$('more').open=extra.some(k=>filters[k])
+function recordFilters(){
+ filters=Object.fromEntries(new FormData(filterBox))
+ try{localStorage.setItem('relais-filters-v1',JSON.stringify(filters))}catch{}
+ if(state)render()
+}
+filterBox.oninput=recordFilters
+function clearFilters(){filterBox.reset();filterBox.elements.start.value='';recordFilters()}
+function fold(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function includesOne(text,terms){
+ const words=String(terms||'').split(',').map(fold).filter(Boolean)
+ return !words.length||words.some(w=>fold(text).includes(w))
+}
+function levels(j){return [...new Set([...(j.levels||[]),...Array.from((j.title+' '+j.note).matchAll(/bac\s*\+\s*([1-8])/gi),m=>m[1])])].sort()}
+function startOf(j){return (j.start||(/^([a-zéû]+ 20\d\d)\b/i.exec(j.note)||[])[1]||'').toLowerCase()}
+function visibleJob(j){
+ let f=filters,txt=j.title+' '+j.org,lv=levels(j)
+ return (!f.provider||j.source===f.provider||Object.hasOwn(j.links||{},f.provider))&&
+ includesOne(txt,f.keyword)&&includesOne(j.city,f.place)&&
+ (!fold(f.exclude)||!includesOne(txt,f.exclude))&&
+ (!f.level||(lv.length?lv.includes(f.level):f.level==='?'))&&
+ (!f.start||(startOf(j)||'?')===f.start)&&
+ (!f.via||(j.mail?'mail':'web')===f.via)&&
+ (!f.days||Date.parse(j.added)>=Date.now()-Number(f.days)*86400000)
+}
+const paths={
+bag:'M3 7h18v13H3z M9 7V4h6v3 M3 11q9 5 18 0 M12 12v3',
+star:'M6 4Q6 3 7 3H17Q18 3 18 4V21L12 17 6 21Z',
+send:'M21 3 3 10l8 3 3 8z M11 13 21 3',
+archive:'M3 4H21V8H3Z M5 8v12h14V8 M10 12h4',
+all:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21q0-7 8-7t8 7',
+bolt:'M14 2 4 14h7l-1 8 10-12h-7z',
+search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',
+pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20 M12 2q-8 10 0 20 8-10 0-20',
+filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+refresh:'M20 9a8.5 8.5 0 0 0-16-1M20 4v5h-5M4 15a8.5 8.5 0 0 0 16 1M4 20v-5h5',
+plus:'M4 12h16M12 4v16',go:'M6 18 18 6 M6 6h12v12',check:'M4 12l5 5L20 6',back:'M20 12H4m7-7-7 7 7 7',close:'M5 5l14 14M5 19 19 5',pen:'M4 16 16 4l4 4L8 20H4Z M13 7l4 4'}
+function ico(k,n=18){return `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`}
+let selected='',stars=new Set()
+try{stars=new Set(JSON.parse(localStorage.getItem('relais-stars')||'[]'))}catch{}
+for(const [id,k] of [['queryIcon','search'],['locIcon','pin'],['srcIcon','globe'],['addBtn','plus']])$(id).insertAdjacentHTML('afterbegin',ico(k))
+$('profil').innerHTML=ico('user')+'Mon dossier'
+$('more').ontoggle=filterLabel
+function filterLabel(){
+ let n=extra.filter(k=>filters[k]).length
+ $('filterToggle').innerHTML=ico('filter')+'Filtres'+(n?' ('+n+')':'')
+ $('filterToggle').classList.toggle('active',!!n||$('more').open)
+ $('filterToggle').setAttribute('aria-expanded',$('more').open)
+}
+function showFilters(){$('more').open=!$('more').open;filterLabel()}
+function changeTab(i){tab=i;selected='';closeDetail();render();window.scrollTo(0,0)}
+function choose(i){selected=state.jobs[i].id;render();document.body.classList.add('expanded');$('detail').scrollTop=0;if(!matchMedia('(max-width:740px)').matches&&$('detail').getBoundingClientRect().bottom>innerHeight&&$('detail').getBoundingClientRect().top>30)$('detail').scrollIntoView({block:'nearest'})}
+function closeDetail(){document.body.classList.remove('expanded')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').open)closeDetail()})
+function star(i){
+ const id=state.jobs[i].id
+ if(stars.has(id))stars.delete(id);else stars.add(id)
+ try{localStorage.setItem('relais-stars',JSON.stringify([...stars]))}catch{toast('Favoris conservés pour cet onglet seulement')}
+ render()
+}
+function favorite(j,i,cls=''){
+ const yes=stars.has(j.id),label=yes?'Retirer des favoris':'Ajouter aux favoris'
+ return `<button aria-label="${label}" aria-pressed="${yes}" title="${label}" class="bare ${cls} ${yes?'saved':''}" onclick="star(${i})">${ico('star',19)}</button>`
+}
+function avatar(j){
+ let name=j.org.trim(),parts=name.split(/\s+/)
+ const code=parts.length>1?parts[0][0]+parts[1][0]:name.slice(0,2)
+ let color=[...name].reduce((n,c)=>n+c.charCodeAt(0),0)%6
+ return `<span aria-hidden="true" class="avatar c${color}">${esc(code.toUpperCase())}</span>`
+}
+const labels={new:'À étudier',sent:'Envoyée',manual:'Déjà postulé',hidden:'Écartée',check:'Envoi à vérifier',sending:'Envoi en cours'}
+function item(j){
+ const i=state.jobs.indexOf(j)
+ return `<div class="item ${selected===j.id?'selected':''}"><button class="pick" aria-pressed="${selected===j.id}" onclick="choose(${i})">${avatar(j)}<span class="grow"><span class="company">${esc(j.org)}</span><span class="title">${esc(j.title)}</span><span class="location">${ico('pin',14)} ${esc(j.city||'Lieu non précisé')}</span></span></button>${favorite(j,i,'bookmark')}<div class="foot"><span class="pill mint">${esc(j.contract)}</span><span>${esc(j.source)}</span>${j.status!=='new'?'<span class="pill">'+labels[j.status]+'</span>':''}</div></div>`
+}
+const landscape=`<svg aria-hidden="true" class="scene" viewBox="0 0 600 145" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9dfcf"/><stop offset="1" stop-color="#fcf3ce"/></linearGradient><path id="pine" d="M0 0-3 9-1 8-6 17-3 16-8 26-2 24-2 31H2V24L8 26 3 16 6 17 1 8 3 9Z"/></defs>
+<path fill="url(#sky)" d="M0 0h600v145H0z"/><circle cx="414" cy="58" r="32" fill="#ffefad"/>
+<path d="M0 73 70 48 124 56 171 38 216 55 252 46 332 75 366 68 420 80 492 41 525 53 600 21V145H0" fill="#92bfa6"/>
+<path d="M0 35Q95 45 183 77T390 91Q448 85 532 56T600 47V145H0" fill="#5c9982"/>
+<path d="M0 70Q126 48 262 100T600 80V145H0" fill="#397765"/>
+<path d="M0 83Q150 74 246 119T600 64V145H0" fill="#225c4f"/>
+<path d="M0 101Q96 95 226 135T600 89V145H0" fill="#104536"/>
+${Array.from({length:75},(_,n)=>{let x=n*8.3,h=.25+((n*17)%13)/16,y=99+43*Math.sin(x/600*Math.PI)-h*23+(n%3)*3;return `<use href="#pine" fill="#104536" transform="translate(${x} ${y}) scale(${h})"/>`}).join('')}
+<path d="M279 31q7-1 11 5 3-6 11-7m16 15q5-1 9 4 3-5 8-5m-17-24q5 0 7 3 3-4 8-5" stroke="#28594c" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+function detail(j){
+ const i=state.jobs.indexOf(j),s=j.status
+ const facts=[['Contrat',j.contract],['Source',j.source],['Candidature',j.mail?'Par e-mail':'Sur le site externe'],['Ajoutée le',new Date(j.added).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})]]
+ if(levels(j).length)facts.push(['Niveaux cités',levels(j).map(x=>'Bac +'+x).join(', ')])
+ if(startOf(j))facts.push(['Début',startOf(j)])
+ if(j.date)facts.push(['Suivi',j.date.replace('T',' à ')])
+ if(j.ref)facts.push(['Référence',j.ref])
+ return landscape+`<button class="mobile closeDetail" onclick="closeDetail()">${ico('back')}Liste</button><div class="inside"><div class="row">${avatar(j)}<span class="grow"></span><span class="pill mint">${labels[s]}</span>${favorite(j,i)}</div><b>${esc(j.org)}</b><h2>${esc(j.title)}</h2><p class="inline muted">${ico('pin',16)}${esc(j.city||'Lieu non précisé')}</p>
+ <div class="facts">${facts.map(([k,v])=>'<div><small>'+k+'</small><b>'+esc(v)+'</b></div>').join('')}</div>
+ ${j.note&&j.note!==j.contract?'<p class="muted">'+esc(j.note)+'</p>':''}
+ ${Object.entries(j.links||{}).map(([name,url])=>`<a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Aussi sur ${esc(name)} ↗</a>`).join('')}
+ <div class="actions">${j.url?`<a class="primary" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Voir l’offre ${ico('go')}</a>`:''}
+ ${s==='new'?`<button class="${j.url?'':'primary'}" onclick="preview(${i})">${ico('pen')}Ma candidature</button>`:''}</div>
+ <div class="bottom">${['new','check'].includes(s)?`<button class="bare" onclick="mark(${i},'manual')">${ico('check',16)}Déjà postulé</button>`:''}
+ ${['new','hidden','check'].includes(s)?`<button class="bare" onclick="mark(${i},'${s==='new'?'hidden':'new'}')">${ico('archive',16)}${s==='new'?'Écarter':'Restaurer'}</button>`:''}</div></div>`
+}
+function render(){
+ const {p,jobs,busy,auto,last,upcoming}=state
+ const groups=[jobs.filter(j=>['sending','check'].includes(j.status)||j.status==='new'&&(j.match||j.source==='Ajout manuel')),jobs.filter(j=>['sent','manual'].includes(j.status)),jobs.filter(j=>j.status==='hidden'),jobs,jobs.filter(j=>stars.has(j.id))]
+ const dates=filterBox.elements.start
+ for(let d of new Set([...jobs.map(startOf),filters.start]))if(d&&![...dates.options].some(o=>o.value===d))dates.add(new Option(d,d))
+ dates.value=filters.start||''
+ const shown=groups[tab].filter(visibleJob)
+ if(['org','city'].includes(filters.order))shown.sort((a,b)=>a[filters.order].localeCompare(b[filters.order],'fr'))
+ const current=shown.find(j=>j.id===selected)||shown[0]
+ if(!current||selected&&current.id!==selected)closeDetail()
+ selected=current?.id||''
+ $('tabs').innerHTML=[0,4,1,2,3].map(i=>`<button class="${i===tab?'current':''}" onclick="changeTab(${i})">${ico(['bag','send','archive','all','star'][i])}${['À étudier','Envoyées','Écartées','Toutes les offres','Favoris'][i]}<span>${groups[i].length}</span></button>`).join('')
+ $('page').textContent=['Mes alternances','Candidatures envoyées','Offres écartées','Toutes les offres','Mes favoris'][tab]
+ $('area').textContent='Cybersécurité   /   '+(p.zone||'France entière')
+ $('scan').disabled=busy;$('scan').innerHTML=ico('refresh')+(busy?'Recherche…':'Actualiser')
+ $('autoBtn').innerHTML=ico('bolt')+'Automatisation'+(auto?'<span>ON</span>':'')
+ $('updated').textContent=busy?'Recherche en cours…':last?'Mise à jour le '+last.slice(8,10)+'/'+last.slice(5,7)+' à '+last.slice(-5):''
+ $('upcoming').textContent=busy?'Recherche en cours…':'Prochaine recherche le '+upcoming
+ $('results').textContent=shown.length+' offre'+(shown.length===1?'':'s')+(shown.length!==groups[tab].length?' sur '+groups[tab].length:'')
+ $('clear').style.display=Object.values(filters).some(Boolean)?'inline-flex':'none'
+ filterLabel()
+ $('list').innerHTML=shown.map(item).join('')||`<div class="empty"><h3>Aucune offre ici</h3><p>${groups[tab].length?'Essaie de retirer un filtre.':tab===4?'Utilise le marque-page sur une offre pour la retrouver ici.':'Les offres de cette rubrique apparaîtront ici.'}</p><button onclick="${groups[tab].length?'clearFilters()':'changeTab(0)'}">${groups[tab].length?'Réinitialiser les filtres':'Voir les offres à étudier'}</button></div>`
+ $('detail').style.visibility=current?'visible':'hidden'
+ $('detail').innerHTML=current?detail(current):''
+}
+function watchInfo(){
+ modal('Veille automatique',`<p>Recherche au lancement, puis toutes les 6 heures tant que Relais fonctionne.</p><p><b>${esc($('upcoming').textContent)}</b></p><p>${esc(state.notice)}</p><hr><h3>Critères de recherche</h3><p>${esc(state.p.terms)}</p><p>${esc(state.p.zone||'France entière')}</p><h3>Sources</h3><p>HelloWork, Jobijoba, France Travail, PASS et SmartRecruiters (Sopra Steria, Devoteam, Eviden, ALTEN).</p><button onclick="profile()">Modifier les critères</button>`)
+}
+function automation(){
+ const p=state.p
+ modal('Automatisation',`<h3>Recherche automatique</h3><p>${esc($('upcoming').textContent)}</p><button onclick="watchInfo()">Voir la veille et les sources</button><hr><h3>Envois automatiques · ${state.auto?'Actifs':'En pause'}</h3><p>PASS uniquement, contacts en .gouv.fr. Limite de ${esc(p.limit)} envois par jour.</p><p>Les filtres d’affichage et les favoris ne changent pas les critères d’envoi.</p><p>${[ [p.name&&p.sender&&p.bio,'Présentation'],[p.cv,'CV PDF'],[state.connected,'Accès SMTP renseigné'] ].map(([v,n])=>(v?'✓ ':'○ ')+n).join('<br>')}</p><button class="primary" onclick="toggle()">${state.auto?'Suspendre les envois':'Configurer les envois'}</button>`)
+}
+function mark(i,status){let j=state.jobs[i];if(j.status==='check'&&status==='new'&&!confirm('As-tu vérifié que le message n’a pas été envoyé ?'))return;closeDetail();run('status',{id:j.id,status})}
+function modal(title,body){$('heading').textContent=title;$('content').innerHTML=body;$('error').textContent='';$('modal').showModal();$('modal').scrollTop=0}
+function field(key,label,val='',type='text'){return `<label>${label}<input type="${type}" name="${key}" value="${esc(val)}"></label>`}
+function profile(){
+ let p=state.p
+ modal('Mon dossier',`<form id="form"><p class="muted">Les modifications suspendent les envois automatiques.</p>
+ ${field('terms','Mots-clés dans le titre · séparés par des virgules',p.terms)}
+ ${field('zone','Villes ou régions · vide pour toute la France',p.zone)}
+ ${field('name','Prénom et nom',p.name)}${field('sender','Adresse e-mail d’envoi',p.sender,'email')}
+ <label>Paragraphe de motivation inséré dans chaque message<textarea rows="5" name="bio" placeholder="Indique ta formation, tes dates, ton rythme et un projet concret.">${esc(p.bio)}</textarea></label>
+ <label>CV PDF · 5 Mo max ${p.cv?'(déjà enregistré)':''}<input type="file" id="pdf" accept="application/pdf"></label>
+ <p class="muted">Profil et CV stockés sur ce PC dans le dossier prive, sans chiffrement.</p><hr>
+ <h3>Messagerie</h3><div class="split">${field('server','Serveur SMTP',p.server)}<label>Port<select name="port"><option>465</option><option ${p.port==='587'?'selected':''}>587</option></select></label></div>
+ ${field('password','Mot de passe d’application SMTP '+(state.connected?'(déjà saisi)':''),'','password')}
+ <small>Conservé en mémoire jusqu’à l’arrêt du serveur ou la déconnexion. Utilise le serveur de ton fournisseur. Les comptes exigeant OAuth ne sont pas pris en charge.</small>
+ ${field('limit','Plafond quotidien des envois par e-mail (1 à 20)',p.limit,'number')}
+ <button class="primary">Enregistrer</button> ${state.connected?'<button type="button" onclick="run(\'logout\')">Déconnecter</button>':''}</form>`)
+ $('form').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),f=$('pdf').files[0];if(f){if(f.size>5242880)return $('error').textContent='Le PDF dépasse 5 Mo.';let r=new FileReader();r.onload=()=>run('profile',{...d,cv:r.result.split(',')[1]},'Dossier enregistré');r.readAsDataURL(f)}else run('profile',d,'Dossier enregistré')}
+}
+function addJob(){
+ modal('Ajouter une alternance',`<form id="form">${field('title','Intitulé')+field('org','Employeur')+field('city','Lieu')+field('url','Lien HTTPS','', 'url')+field('mail','Adresse de candidature','', 'email')}<label>Contrat indiqué sur l’offre<select required name="contract"><option value="">Choisir un contrat</option><option>Apprentissage</option><option>Professionnalisation</option></select></label><p>Les ajouts manuels sont exclus de l’envoi automatique.</p><br><button class="primary">Ajouter</button></form>`)
+ $('form').onsubmit=e=>{e.preventDefault();changeTab(0);run('add',Object.fromEntries(new FormData(e.target)))}
+}
+function preview(i){
+ let j=state.jobs[i]
+ modal('Ma candidature',`<p>${esc(j.mail||'Formulaire sur le site de l’employeur')}</p><br><b>${esc(j.letter[0])}</b><pre>${esc(j.letter[1])}</pre><p>${state.p.cv?'✓ CV.pdf':'CV manquant'}</p><br><div class="row"><button id="copy">Copier le texte</button><button onclick="profile()">Modifier le profil</button>${j.mail?'<button class="primary" id="submit">Envoyer avec CV</button>':`<a class="primary" target="_blank" rel="noopener" href="${esc(j.url)}">Postuler ↗</a>`}</div>`)
+ $('copy').onclick=async e=>{await navigator.clipboard.writeText(j.letter[1]);e.target.textContent='Copié'}
+ if(j.mail)$('submit').onclick=async e=>{e.target.disabled=true;await run('send',{id:j.id,preview:j.letter},'Message accepté par le serveur SMTP');e.target.disabled=false;refresh()}
+}
+function toggle(){
+ if(state.auto)return run('auto',{on:false})
+ let p=state.p
+ if(!(p.cv&&p.bio&&p.sender&&p.name&&state.connected))return profile()
+ modal('Activer les envois ?',`<p>Une recherche démarre immédiatement puis toutes les 6 h. Les offres PASS retrouvées avec un contact unique en .gouv.fr recevront ton CV et ton message sans autre validation, même après fermeture de cet onglet.</p><pre>${esc(p.terms)}\n${esc(p.zone||'France entière')} · ${esc(p.limit)} par jour\n\n${esc(p.bio)}</pre><p>Le niveau et la date de début ne sont pas filtrés. Écarte les offres incompatibles avant activation.</p><br><button class="primary" onclick="run('auto',{on:true})">Activer et lancer la recherche</button>`)
+}
+refresh();setInterval(()=>{if(!$('modal').open)refresh()},5000)
+</script></html>
